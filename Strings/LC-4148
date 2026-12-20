@@ -1,0 +1,16 @@
+class Solution {
+    public int calculateScore(String word, String chars, int[] limits) {
+        HashMap<Character,Integer> map=new HashMap<>();
+        for(char ch : word.toCharArray()){
+            map.put(ch,map.getOrDefault(ch,0)+1);
+        }
+        int score=0;
+        for(int i=0;i<limits.length;i++){
+            int limit=limits[i];
+            char ch=chars.charAt(i);
+            if(!map.containsKey(ch)) score+=0;
+            else score+=Math.min(limit,map.get(ch));
+        }
+        return score;
+    }
+}
