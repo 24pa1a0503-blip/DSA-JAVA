@@ -1,0 +1,17 @@
+class Solution {
+    public int minDeletion(String s, int k) {
+        int n=s.length();
+        int[] freq=new int[26];
+        for(char ch: s.toCharArray()){
+            freq[ch-'a']++;
+        }
+        List<Integer> c=new ArrayList<>();
+        for(int f : freq) if(f>0) c.add(f);
+        Collections.sort(c);
+        int d=c.size()-k;
+        if(d<=0) return 0;
+        int ans=0;
+        for(int i=0;i<d;i++) ans+=c.get(i);
+        return ans; 
+    }
+}
